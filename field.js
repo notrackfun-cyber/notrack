@@ -1,3 +1,5 @@
+export const particleColor = "mix(vec3(.015,.87,.39),vec3(.69,1.,.92),spark)";
+export const titleLight = ".39+spark*.56+.12*sin(word.x*5.-time)";
 export const vertexShader = `
 attribute vec2 fingerprint,word;
 uniform float time,p,pixel,aspect,small,portal,flash,loop,density,velocity;
@@ -26,7 +28,7 @@ void main(){
  float size=1.04+spark*2.4+z*.75;
  float light=homeLight;
  vec3 pos=home;
- vec3 color=mix(vec3(.015,.87,.39),vec3(.69,1.,.92),spark);
+ vec3 color=${particleColor};
  shape=0.;
  if(p>0.){
  float enter=S(0.,.84,p);
@@ -129,7 +131,7 @@ void main(){
  alpha=mix(alpha,.22*shimmer,coin);
  alpha=mix(alpha,.1*shimmer,quiet);
  alpha=mix(alpha,focusLight,finish);
- alpha=mix(alpha,.39+spark*.56+.12*sin(word.x*5.-time),title);
+ alpha=mix(alpha,${titleLight},title);
  pos=mix(pos,mix(result,dust,stars),stage*stage);
  light=mix(light,mix(alpha,.23*shimmer,stars),stage);
  size=mix(size,mix(1.23+1.14*v,1.+spark,stars),stage);
