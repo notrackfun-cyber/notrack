@@ -30,7 +30,8 @@ try {
     });
     await page.goto("http://127.0.0.1:8137/");
     await page.waitForSelector("#world[data-level]");
-    await page.waitForTimeout(900);
+    // Capture the assembled title during its hold phase.
+    await page.waitForFunction(() => t % 5 > 2.4 && t % 5 < 3.7);
     const info = await page.evaluate(() => {
       const gl = document.querySelector("#world").getContext("webgl2");
       return gl.getParameter(

@@ -2,7 +2,7 @@ import {token} from "./token.js";
 import * as T from "./vendor/three.module.js";
 import { targets } from "./targets.js";
 
-import { vertexShader, fragmentShader, particleColor, titleLight } from "./field.js";
+import { vertexShader, fragmentShader, particleColor, titleLight } from "./field.js?v=emerald2";
 
 const surface = $("#world"),
   logo = $(".brand img");
@@ -259,7 +259,7 @@ function heroTitle(scene,source,shared){
  for(const name of ['position','word'])geometry.setAttribute(name,source.getAttribute(name))
  const box=new T.Vector4()
  const material=new T.ShaderMaterial({
-  transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,
+  transparent:true,depthTest:false,depthWrite:false,blending:T.NormalBlending,
   uniforms:{time:shared.time,box:{value:box},fade:{value:1},ratio:{value:1},scatter:{value:0}},
   vertexShader:`
   attribute vec2 word;
@@ -276,7 +276,8 @@ function heroTitle(scene,source,shared){
    gl_Position=vec4(box.xy+point*box.zw/(1.-depth*.5),0.,1.);
    gl_PointSize=max(1.,ratio*(1.23+1.14*position.y));
    shape=0.;
-   tint=vec4(${particleColor},fade*(${titleLight}));
+   // Compensate for the darker backdrop without adding overlapping highlights.
+   tint=vec4(min(vec3(1.),${particleColor}+vec3(.08,.065,.10)),fade*min(1.,1.4*(${titleLight})));
   }`,fragmentShader
  })
  const points=new T.Points(geometry,material)
