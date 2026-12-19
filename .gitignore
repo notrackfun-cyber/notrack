@@ -1,0 +1,10 @@
+node_modules/
+
+shots/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+*.pem
+*.key

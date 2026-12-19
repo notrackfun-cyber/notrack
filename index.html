@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="fingerprint-transparent.svg" />
+    <title>Notrack — Darknet Gateway</title>
+    <link rel="stylesheet" href="vendor/brand.css" />
+    <link rel="stylesheet" href="style.css?v=ntk2" />
+
+  <link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script>
+  </head>
+  <body>
+    <div id="space" aria-hidden="true">
+      <canvas id="sky"></canvas><canvas id="world"></canvas>
+    </div>
+    <section id="home" data-scene>
+      <header>
+        <a class="brand nt-display" href="#home"
+          ><img src="fingerprint-transparent.svg" alt="" />NOTRACK</a
+        >
+        <button id="menu" aria-expanded="false" aria-controls="links">
+          Menu
+        </button>
+        <nav id="links">
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#features">Features</a><a href="#tokenomics">Tokenomics</a><a class="film-link" href="/trailer/"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 1L10 6 1 11Z"/></svg>TRAILER</a><a href="#faq">FAQ</a><a href="/docs.html">Docs</a>
+        </nav>
+        <a class="x-social" href="https://x.com/Notracktech" target="_blank" rel="noopener noreferrer" aria-label="Follow Notrack on X">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.1 8.2L23 22h-6.4l-5-7.2L5.3 22H2.1l8-9.2L2.3 2h6.6l4.6 6.6zM17.7 20h1.8L7.9 3.9H6z" fill-rule="evenodd"/></svg>
+        </a>
+      </header>
+      <main>
+        <div class="tag"><i></i> DARKNET GATEWAY</div>
+        <h1 class="nt-display">NOTRACK<span>.</span></h1>
+        <p>
+          A token-gated workspace.<br />One temporary session in
+          your browser.
+        </p>
+        <div class="actions">
+          <button class="primary" onclick="location.href='/app/'">Launch app <span aria-hidden="true"></span></button
+          ><a href="#features">How it works <span>↓</span></a>
+        </div>
+      </main>
+    </section>
+    <div class="hud">
+      <a href="#about">SCROLL TO EXPLORE ↓</a>
+    </div>
+    <section id="about" data-scene>
+      <div class="copy">
+        <div class="tag">02 / ABOUT NOTRACK</div>
+        <h2 class="nt-display">A different way in<span>.</span></h2>
+        <p>What if you could reach onion sites from a regular browser? That question drives our gateway research.</p>
+        <p>Today’s prototype checks wallet ownership and opens a temporary workspace. Onion routing is still under study.</p>
+        <a class="guide" href="/docs.html#limits">Read the privacy limits ↗</a>
+      </div>
+    </section>
+    <div id="features">
+      <section data-scene class="step atlas">
+        <div class="copy">
+          <div class="tag">03 / MEMBER WORKSPACE</div>
+          <h2 class="nt-display">Features<span>.</span></h2>
+          <div class="tiles">
+          <a class="tile" href="/docs.html#wallet">
+            <span class="serial">NT / 01</span><span class="trace" data-trace="1" aria-hidden="true"></span>
+            <strong>Wallet sign-in</strong><small>Prove control with a single signature.</small>
+          </a>
+          <a class="tile" href="/docs.html#balance">
+            <span class="serial">NT / 02</span><span class="trace" data-trace="2" aria-hidden="true"></span>
+            <strong>Balance check</strong><small>See what qualifies for access.</small>
+          </a>
+          <a class="tile" href="/docs.html#overview">
+            <span class="serial">NT / 03</span><span class="trace" data-trace="3" aria-hidden="true"></span>
+            <strong>Account overview</strong><small>Inspect the price behind your check.</small>
+          </a>
+          <a class="tile" href="/docs.html#tabs">
+            <span class="serial">NT / 04</span><span class="trace" data-trace="4" aria-hidden="true"></span>
+            <strong>Workspace tabs</strong><small>Keep separate navigation histories.</small>
+          </a>
+          <a class="tile" href="/docs.html#bookmarks">
+            <span class="serial">NT / 05</span><span class="trace" data-trace="5" aria-hidden="true"></span>
+            <strong>Bookmarks</strong><small>Collect HTTPS links for this session.</small>
+          </a>
+          <a class="tile" href="/docs.html#notes">
+            <span class="serial">NT / 06</span><span class="trace" data-trace="6" aria-hidden="true"></span>
+            <strong>Session notes</strong><small>Write in a temporary scratchpad.</small>
+          </a>
+          </div>
+        </div>
+      </section>
+      <section data-scene class="step">
+        <div class="copy">
+          <div class="tag">04 / HOW IT WORKS &nbsp; / &nbsp; 01 — 02</div>
+          <h2 class="nt-display">Verify access<span>.</span></h2>
+          <p>Connect your wallet and sign a login message to verify you hold at least $20 in NOTRACK.</p>
+        </div>
+      </section>
+      <section data-scene class="step">
+        <div class="copy">
+          <div class="tag">04 / HOW IT WORKS &nbsp; / &nbsp; 02 — 02</div>
+          <h2 class="nt-display">End the session<span>.</span></h2>
+          <p>End your session to clear temporary tabs, bookmarks and notes.</p>
+        </div>
+      </section>
+    </div>
+    <section id="privacy" data-scene>
+      <div class="instrument" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none" stroke="currentColor">
+          <circle cx="200" cy="200" r="189" stroke-opacity=".22"/>
+          <circle class="dial" cx="200" cy="200" r="180" pathLength="180" stroke-dasharray=".13 .87" stroke-width="5"/>
+          <circle class="arc" cx="200" cy="200" r="189" pathLength="100" stroke-dasharray="11 20 2 17" stroke-width="2"/>
+          <path d="M200 0v22m0 356v22M0 200h22m356 0h22"/>
+        </svg>
+      </div>
+      <div class="copy">
+        <div class="tag">05 / PRIVACY &amp; TECHNOLOGY</div>
+        <h2 class="nt-display">Proof of <br>control<span>.</span></h2>
+        <p>A signature shows that a key signed a specific message. Your IP address stays visible. Notrack does not route traffic through Tor.</p>
+        <div class="proof">
+          <div class="proof-line">Browser demo <span>ECDSA / P-256</span></div>
+          <div class="proof-flow" aria-hidden="true"><b>Message</b><i></i><b>Sign</b><i></i><b>Verify</b></div>
+          <code id="sample">NOTRACK / 01</code>
+          <output id="result" aria-live="polite">Temporary key · No wallet required</output>
+          <div class="proof-actions">
+            <button type="button" id="sign">Sign &amp; verify ↗</button>
+            <button type="button" id="change" disabled>Change message</button>
+          </div>
+          <details id="receipt" hidden><summary>View signature</summary><code id="bytes"></code></details>
+        </div>
+        <a href="/docs.html#limits" class="guide">Privacy limits ↗</a>
+      </div>
+    </section>
+    <section id="tokenomics" data-scene data-contract="" data-chart="">
+      <div class="copy">
+        <div class="tag">06 / NOTRACK &nbsp; · &nbsp; NTK</div>
+        <h2 class="nt-display">Tokenomics<span>.</span></h2>
+        <dl>
+          <div><dt>Total supply</dt><dd>1,000,000,000 <strong>NTK</strong></dd></div>
+          <div><dt>Buy / sell tax</dt><dd>3% / 3%</dd></div>
+          <div><dt>Initial liquidity</dt><dd>1 ETH</dd></div>
+          <div><dt>LP lock</dt><dd>2 years</dd></div>
+          <div><dt>Ownership</dt><dd>Renounced</dd></div>
+        </dl>
+        <div class="token-actions">
+          <button type="button" class="primary" id="copy-ca" disabled>Copy CA <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1"/><path d="M13 5V2H2v11h3"/></svg></button>
+          <button type="button" class="launch" id="chart" disabled>Chart ↗</button>
+        </div>
+        <small>Project-provided figures · Not verified on-chain</small>
+        <small id="ca-status" role="status">Contract address and chart pending</small>
+      </div>
+    </section>
+    <div id="roadmap">
+      <section data-scene class="node">
+        <div class="copy">
+          <div class="tag">07 / ROADMAP &nbsp; • &nbsp; 01 / 03</div>
+          <button class="nt-display" aria-expanded="false" aria-controls="note1">
+            <i></i>MEMBER ACCESS<span>+</span></button
+          ><em>PROTOTYPE</em>
+          <p id="note1" hidden>
+            Verify wallet ownership and check the USD value of NOTRACK holdings.
+          </p>
+        </div>
+      </section>
+      <section data-scene class="node">
+        <div class="copy">
+          <div class="tag">07 / ROADMAP &nbsp; • &nbsp; 02 / 03</div>
+          <button class="nt-display" aria-expanded="false" aria-controls="note2">
+            <i></i>ROUTING RESEARCH<span>+</span></button
+          ><em>PROPOSED</em>
+          <p id="note2" hidden>
+            Explore how a browser gateway could reach onion sites and what a
+            gateway operator could observe.
+          </p>
+        </div>
+      </section>
+      <section data-scene class="node">
+        <div class="copy">
+          <div class="tag">07 / ROADMAP &nbsp; • &nbsp; 03 / 03</div>
+          <button class="nt-display" aria-expanded="false" aria-controls="note3">
+            <i></i>PRIVACY REVIEW<span>+</span></button
+          ><em>PROPOSED</em>
+          <p id="note3" hidden>
+            Evaluate the proposed design for data exposure and document its
+            limits before any live access.
+          </p>
+        </div>
+      </section>
+    </div>
+    <section id="faq" data-scene>
+      <div class="copy">
+        <div>
+          <div class="tag">08 / FAQ</div>
+          <h2 class="nt-display">Questions<span>.</span></h2>
+          <a class="guide" href="/docs.html">Open docs ↗</a>
+        </div>
+        <div>
+          <details>
+            <summary>Can I browse onion sites now?</summary>
+            <p>
+              No. The workspace does not connect to an onion network.
+            </p>
+          </details>
+          <details>
+            <summary>Is my session anonymous?</summary>
+            <p>
+              No. The workspace does not anonymize traffic. Your
+              browser makes a normal connection to this site.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need a wallet?</summary>
+            <p>
+              Yes. Connect a wallet holding at least $20 worth of NOTRACK and sign a login message.
+            </p>
+          </details>
+          <details>
+            <summary>What does verification share?</summary>
+            <p>
+              The server receives your public address and signature. It checks your balance through a blockchain provider. Never share a seed phrase or private key.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section data-scene id="reveal" aria-label="Notrack fingerprint"></section>
+    <footer data-scene>
+      <div class="copy">
+        <div class="tag">NOTRACK &nbsp; / &nbsp; GATEWAY PROTOTYPE</div>
+        <button class="launch" id="return">
+          RETURN TO SURFACE <span aria-hidden="true"></span>
+        </button>
+        <div class="endlinks">
+          <a href="#about">About</a><a href="/app/">App</a
+          ><a href="#faq">FAQ</a><a href="/docs.html">Docs</a>
+        </div>
+      </div>
+    </footer>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/ScrollTrigger.min.js"></script>
+    <script src="app.js?v=wallet1"></script>
+    <script type="module" src="portal.js"></script>
+    <script type="module" src="tokenomics.js"></script>
+    <script src="proof.js"></script>
+    <script src="effects.js"></script>
+
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+    />
+    <title>NOTRACK / Member access</title>
+    <link rel="icon" href="../fingerprint-transparent.svg" />
+    <link rel="stylesheet" href="../vendor/brand.css" />
+    <link rel="stylesheet" href="os.css" />
+  </head>
+  <body>
+    <section id="boot">
+      <header>
+        <a href="/" class="logo nt-display"
+          ><img src="../fingerprint-transparent.svg" alt="" />NOTRACK</a
+        ><small class="badge">Token access</small>
+      </header>
+      <main>
+        <div class="scope">
+          <canvas id="print" width="960" height="800"></canvas>
+        </div>
+        <div class="setup">
+          <small id="phase">01 / 02 &nbsp; · &nbsp; WALLET ACCESS</small>
+          <h1 class="nt-display">Session gateway<span>.</span></h1>
+          <p id="info" aria-live="polite">
+            Connect MetaMask. Entry requires $20 in NOTRACK.
+          </p>
+          <div class="ledger">
+            <div>Wallet<b id="wallet">Disconnected</b></div>
+            <div>Token balance<b id="balance">—</b></div>
+          </div>
+          <progress
+            max="100"
+            value="0"
+            aria-label="Session initialization"
+          ></progress>
+          <button id="start" class="primary">
+            Connect MetaMask <span>↗</span>
+          </button>
+          <button type="button" id="disconnect" hidden>
+            Disconnect MetaMask
+          </button>
+        </div>
+      </main>
+      <footer>
+        <a href="/">← Return to surface</a
+        ><span>Read-only verification · No transfers</span>
+      </footer>
+    </section>
+    <section hidden id="os">
+      <header>
+        <a href="/" class="logo nt-display"
+          ><img src="../fingerprint-transparent.svg" alt="" />NOTRACK</a
+        >
+        <div id="tabs"></div>
+        <button id="new" title="New tab">＋</button
+        ><button id="panel" title="Account">◎</button>
+      </header>
+      <form id="bar">
+        <button id="menuApp" type="button" data-a="menu" title="Navigation">
+          ☰</button
+        ><button id="back" type="button">←</button
+        ><button id="forward" type="button">→</button
+        ><input
+          id="url"
+          autocomplete="off"
+          placeholder="https://…"
+          required
+          aria-label="Bookmark address"
+        /><button>Save</button>
+      </form>
+      <div id="workspace">
+        <nav></nav>
+        <main id="view"></main>
+        <aside>
+          <small>Wallet</small>
+          <h3 id="sid"></h3>
+          <div class="pair">Session left <time></time></div>
+          <div class="pair">NOTRACK <b id="tokens"></b></div>
+          <p>
+            Links open in your regular browser. No onion routing or IP
+            protection.
+          </p>
+        </aside>
+      </div>
+      <footer>
+        <small class="badge">Verified</small
+        ><button id="exit">End session ⏻</button>
+      </footer>
+    </section>
+    <dialog>
+      <h2>End session?</h2>
+      <p>Tabs, bookmarks and notes will be cleared.</p>
+      <div class="row">
+        <button id="cancel">Cancel</button
+        ><button id="confirm" class="primary">End session</button>
+      </div>
+    </dialog>
+    <script type="module" src="main.js?v=metamask4"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "notrack",
+  "private": true,
+  "scripts": {
+    "start": "python3 server.py",
+    "test": "node check.mjs && node qa.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "prettier": "3.6.2"
+  }
+}
