@@ -1,0 +1,1 @@
+import { biometric } from "./visual.js"; biometric(document.querySelector("#print")).start();

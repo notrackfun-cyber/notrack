@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notrack — Documentation</title>
+    <link rel="icon" href="fingerprint-transparent.svg" />
+    <link rel="stylesheet" href="vendor/brand.css" />
+    <link rel="stylesheet" href="atlas.css" />
+    <script defer src="atlas.js"></script>
+  </head>
+  <body class="manual">
+    <header>
+      <a href="/" class="nt-display"
+        ><img src="fingerprint-transparent.svg" width="32" alt="" />Notrack</a
+      ><a href="/#features">Features</a
+      ><a class="enter" href="/app/">App preview ↗</a>
+    </header>
+    <main>
+      <nav aria-label="Documentation">
+        <a href="#start"><b>00</b>Getting started</a
+        ><a href="#wallet"><b>01</b>Wallet sign-in</a
+        ><a href="#balance"><b>02</b>Balance check</a
+        ><a href="#overview"><b>03</b>Account overview</a
+        ><a href="#tabs"><b>04</b>Workspace tabs</a
+        ><a href="#bookmarks"><b>05</b>Bookmarks</a
+        ><a href="#notes"><b>06</b>Session notes</a
+        ><a href="#limits"><b>07</b>Privacy limits</a>
+      </nav>
+      <article>
+        <section id="start">
+          <div class="serial">NOTRACK / PROTOTYPE</div>
+          <h1 class="nt-display">Docs<span>.</span></h1>
+          <span class="trace" data-trace="1" aria-hidden="true"></span>
+          <h2>Getting started</h2>
+          <p>
+            Notrack is a temporary workspace for token holders. You can read
+            every guide here without connecting a wallet.
+          </p>
+          <p>
+            To enter a configured workspace, use MetaMask to sign in with an
+            account holding at least $20 worth of NOTRACK. You’ll have up to 15
+            minutes to work with tabs, links and notes.
+          </p>
+          <a class="guide" href="#wallet">Start with wallet sign-in ↓</a>
+        </section>
+        <section id="wallet">
+          <span class="serial">01 / ACCESS</span>
+          <h2>Wallet sign-in</h2>
+          <p>
+            Open the app with the MetaMask extension installed. Select the
+            account you want to use and the network shown by the app. Check the
+            site address, account and chain in the login message before signing.
+          </p>
+          <p>
+            Each login message is valid once for three minutes. If it expires,
+            start again. Signing in requires no token transfer or spending
+            approval.
+          </p>
+        </section>
+        <section id="balance">
+          <span class="serial">02 / ACCESS</span>
+          <h2>Balance check</h2>
+          <p>
+            The server reads the selected address’s NOTRACK balance and
+            multiplies it by the current USD price from the configured feed. The
+            result must be at least $20. The check repeats during the session.
+          </p>
+          <p>
+            If the network, token or price feed is missing, or the price is
+            stale, access stays locked. Check the account and network first. A
+            missing feed requires the operator to restore service.
+          </p>
+        </section>
+        <section id="overview">
+          <span class="serial">03 / ACCESS</span>
+          <h2>Account overview</h2>
+          <p>
+            Open Overview to see the account, token balance and USD value
+            recorded at verification. Compare the token contract and feed
+            address with the ones you expected.
+          </p>
+          <p>
+            The price timestamp shows when the feed was updated. The displayed
+            value is a snapshot and can change at the next membership check.
+          </p>
+        </section>
+        <section id="tabs">
+          <span class="serial">04 / WORKSPACE</span>
+          <h2>Workspace tabs</h2>
+          <p>
+            Use the plus button to open another Overview tab. Move between
+            Overview, Notes, Bookmarks and Activity. Back and forward follow the
+            history of the selected tab.
+          </p>
+          <p>
+            Tabs share the same notes and bookmarks. Closing the last tab opens
+            a fresh Overview in the existing session.
+          </p>
+        </section>
+        <section id="bookmarks">
+          <span class="serial">05 / WORKSPACE</span>
+          <h2>Bookmarks</h2>
+          <p>
+            Enter a complete HTTPS address in the workspace bar and press Enter.
+            Open Bookmarks to revisit it or use Remove to delete it from the
+            list.
+          </p>
+          <p>
+            Links open directly in a regular browser tab. The destination
+            receives a normal browser request. Ending the workspace session does
+            not close external tabs or clear browser history.
+          </p>
+        </section>
+        <section id="notes">
+          <span class="serial">06 / WORKSPACE</span>
+          <h2>Session notes</h2>
+          <p>
+            Choose Notes and start typing. Switch to another workspace tab and
+            return to Notes to pick up where you left off. Copy anything you
+            want to keep before leaving.
+          </p>
+          <p>
+            Notes and bookmarks live in page memory. Reloading the page or
+            ending the session clears them. A session lasts up to 15 minutes and
+            can end earlier if verification fails.
+          </p>
+        </section>
+        <section id="limits">
+          <div class="serial">07 / PRIVACY</div>
+          <h2>Privacy limits</h2>
+          <p>
+            The server receives your public wallet address and signature. It
+            queries a blockchain provider for your balance. Never enter a seed
+            phrase or private key.
+          </p>
+          <p>
+            This prototype does not route traffic through Tor, hide your IP
+            address or provide onion access. Treat every external link as an
+            ordinary visit from your browser.
+          </p>
+          <a class="guide" href="#start">Back to top ↑</a>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
