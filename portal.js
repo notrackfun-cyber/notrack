@@ -2,7 +2,7 @@ import {token} from "./token.js";
 import * as T from "./vendor/three.module.js";
 import { targets } from "./targets.js";
 
-import { vertexShader, fragmentShader } from "./field.js";
+import { vertexShader, fragmentShader, particleColor, titleLight } from "./field.js";
 
 const surface = $("#world"),
   logo = $(".brand img");
@@ -274,9 +274,9 @@ function heroTitle(scene,source,shared){
    point+=scatter*(position.xy-.5)*vec2(.235,1.3);
    float depth=.026*sin(word.x*6.+time);
    gl_Position=vec4(box.xy+point*box.zw/(1.-depth*.5),0.,1.);
-   gl_PointSize=max(1.,ratio*(1.65+1.25*position.y));
+   gl_PointSize=max(1.,ratio*(1.23+1.14*position.y));
    shape=0.;
-   tint=vec4(mix(vec3(.13,1.,.52),vec3(.85,1.,.94),spark),fade*(.82+spark*.16+.12*sin(word.x*5.-time)));
+   tint=vec4(${particleColor},fade*(${titleLight}));
   }`,fragmentShader
  })
  const points=new T.Points(geometry,material)
