@@ -88,7 +88,7 @@ void main(){
  float pathWeight=mixStage(6.);
  float quiet=mixStage(9.);
  float finish=mixStage(10.);
- float title=mixStage(11.);
+ float title=mixStage(10.);
  float scatter=.67*sin(stage*3.14159)+sin(pathWeight*3.14159)+sin(title*3.14159);
  float stars=step(.84,b);
  float focusLight=(.26+.48*v+.68*laser)*(1.-.55*dissolve)+.14*beam;
