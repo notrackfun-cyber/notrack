@@ -277,49 +277,6 @@ for (const btn of document.querySelectorAll(".node button"))
     btn.setAttribute("aria-expanded", !note.hidden);
     pulse();
   };
-for (const item of document.querySelectorAll("#faq details")) {
-  const summary = item.querySelector("summary");
-  summary.onclick = (e) => {
-    e.preventDefault();
-    if (item.dataset.animating) return;
-    const opening = !item.open;
-    if (opening)
-      for (const other of document.querySelectorAll("#faq details[open]"))
-        if (other !== item) setFaqOpen(other, false);
-    setFaqOpen(item, opening);
-  };
-}
-function setFaqOpen(item, opening) {
-  if (paused || typeof item.animate !== "function") {
-    item.open = opening;
-    return;
-  }
-  if (item.dataset.animating) {
-    for (const animation of item.getAnimations()) animation.cancel();
-    delete item.dataset.animating;
-    item.style.overflow = "";
-  }
-  item.dataset.animating = 1;
-  const before = item.offsetHeight,
-    summary = item.querySelector("summary");
-  item.open = true;
-  item.style.overflow = "hidden";
-  const animation = item.animate(
-    [
-      { height: before + "px" },
-      {
-        height:
-          (opening ? item.scrollHeight : summary.offsetHeight + 1) + "px",
-      },
-    ],
-    { duration: 300, easing: "ease-in-out" },
-  );
-  animation.onfinish = () => {
-    item.open = opening;
-    delete item.dataset.animating;
-    item.style.overflow = "";
-  };
-}
 $("#return").onclick = () => {
   if (paused) {
     window.scrollTo({ top: 0, behavior: "instant" });

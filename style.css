@@ -622,10 +622,6 @@ em {
   margin-top: 24px;
   animation: enter 0.36s;
 }
-#faq .copy {
-  width: min(720px, 70vw);
-  margin: auto;
-}
 details {
   border-bottom: 1px solid var(--line);
 }
@@ -655,9 +651,6 @@ summary:after {
 }
 details[open] summary:after {
   transform: rotate(0);
-}
-#faq p {
-  font-size: 17px;
 }
 footer .copy {
   position: absolute;
@@ -701,8 +694,7 @@ footer .tag {
   [data-scene]:not(#home) {
     padding: 12svh 7vw;
   }
-  .copy,
-  #faq .copy {
+  .copy {
     width: 100%;
   }
   #privacy,
@@ -1222,7 +1214,6 @@ nav a:first-child:before {
   .copy h2.nt-display,
   .step h2.nt-display,
   .node button.nt-display,
-  #faq h2.nt-display,
   #tokenomics h2.nt-display {
     font-size: clamp(29px, 8.2vw, 44px);
     line-height: 1.18;
@@ -1273,26 +1264,6 @@ nav a:first-child:before {
     min-height: 52px;
     gap: 14px;
     text-align: left;
-  }
-  #faq .copy {
-    width: 100%;
-  }
-  #faq summary {
-    min-height: 54px;
-    padding: 15px 42px 15px 0;
-    font-size: clamp(17px, 4.9vw, 21px);
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-  }
-  #faq summary:before {
-    width: 28px;
-    height: 28px;
-    top: calc(50% - 14px);
-  }
-  #faq p {
-    font-size: 15px;
-    line-height: 1.55;
-    overflow-wrap: anywhere;
   }
   footer .copy {
     left: 5vw;
