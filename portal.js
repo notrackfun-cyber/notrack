@@ -194,11 +194,11 @@ function atmosphere(p) {
       0,
       1 - Math.abs(journey.p - 5),
 
-      1 - Math.abs(p - 11),
+      1 - Math.abs(p - 10),
     );
     const size = Math.min(0.35 * w, 0.43 * h);
     ctx.drawImage(logo, cx - size * 0.41, cy - size / 2, size * 0.82, size);
-    ctx.globalAlpha = smooth(11, 12, p);
+    ctx.globalAlpha = smooth(10, 11, p);
     ctx.font = w * 0.123 + 'px "Notrack Display"';
     ctx.fillStyle = "#00ff88";
     ctx.fillText("NOTRACK", w * 0.05, h * 0.48, w * 0.9);

@@ -17,119 +17,6 @@
   color: white;
   border-color: currentColor;
 }
-.ecosystem-banner {
-  position: absolute;
-  z-index: 5;
-  isolation: isolate;
-  inset-inline: 8vw;
-  bottom: clamp(32px, 6.5svh, 72px);
-  padding-top: 20px;
-  border-top: 1px solid #a6ffd522;
-  background: linear-gradient(180deg, rgb(1 8 5 / 98%), rgb(1 8 5 / 94%));
-  box-shadow: 0 -84px 76px -34px rgb(1 8 5 / 96%);
-}
-.ecosystem-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px;
-}
-.ecosystem-heading .tag {
-  margin-bottom: 8px;
-  color: #91afa3;
-  font-size: 9px;
-}
-.ecosystem-heading h3 {
-  color: #eff8f3;
-  font-size: clamp(18px, 1.8vw, 27px);
-  line-height: 1.15;
-  margin: 0;
-}
-.ecosystem-heading h3 span {
-  color: var(--g);
-}
-.ecosystem-heading > p {
-  color: #82988d;
-  font: 11px/1.5 Plex, monospace;
-  margin: 0;
-}
-.ecosystem-heading > p {
-  padding-bottom: 3px;
-  text-align: right;
-}
-.ecosystem-window {
-  width: 100%;
-  overflow: hidden;
-  margin-top: 18px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-}
-.ecosystem-track {
-  display: flex;
-  width: max-content;
-  animation: ecosystem-marquee 38s linear infinite;
-  transform: translate3d(0, 0, 0);
-}
-.ecosystem-set {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  flex: none;
-  gap: clamp(25px, 4vw, 66px);
-  padding: 8px clamp(25px, 4vw, 66px) 10px;
-}
-.ecosystem-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  flex: none;
-  color: #d4ded8;
-  font: 500 13px/1 Space, sans-serif;
-  letter-spacing: .01em;
-  white-space: nowrap;
-  transition: color .35s ease, transform .35s ease, text-shadow .35s ease;
-}
-.ecosystem-logo img {
-  width: 27px;
-  height: 27px;
-  object-fit: contain;
-  filter: grayscale(1) brightness(0) invert(1);
-  opacity: .82;
-  transition: filter .35s ease, opacity .35s ease, transform .35s ease;
-}
-.ecosystem-logo:hover,
-.ecosystem-logo:focus-visible {
-  color: var(--brand);
-  text-shadow: 0 0 14px color-mix(in srgb, var(--brand) 36%, transparent);
-  transform: translateY(-2px);
-}
-.ecosystem-logo:hover img,
-.ecosystem-logo:focus-visible img {
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 42%, transparent));
-  opacity: 1;
-  transform: scale(1.12);
-}
-@keyframes ecosystem-marquee {
-  to { transform: translateX(-50%); }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ecosystem-window:hover .ecosystem-track,
-  .ecosystem-window:focus-within .ecosystem-track {
-    animation-play-state: paused;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .ecosystem-track {
-    animation-play-state: paused;
-  }
-  .ecosystem-banner.is-visible .ecosystem-track {
-    animation-play-state: running;
-  }
-  #privacy:not(.is-visible) .instrument .dial,
-  #privacy:not(.is-visible) .instrument .arc {
-    animation-play-state: paused;
-  }
-}
 #features .atlas {
   overflow: visible;
   justify-content: center;
@@ -480,34 +367,6 @@
     display: none;
   }
 }
-@media (max-width: 760px) {
-  .ecosystem-banner {
-    position: relative;
-    inset-inline: auto;
-    bottom: auto;
-    width: 100%;
-    margin-top: clamp(34px, 6vh, 64px);
-    padding-top: 13px;
-  }
-  .ecosystem-heading { align-items: start; gap: 10px; }
-  .ecosystem-heading .tag { font-size: 8px; margin-bottom: 6px; }
-  .ecosystem-heading h3 { font-size: clamp(16px, 4.4vw, 21px); }
-  .ecosystem-heading > p { max-width: 108px; font-size: 9px; line-height: 1.35; }
-  .ecosystem-window {
-    margin-top: 11px;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-  }
-  .ecosystem-set { gap: 27px; padding: 6px 30px 8px; }
-  .ecosystem-logo { gap: 7px; font-size: 11px; }
-  .ecosystem-logo img { width: 26px; height: 26px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ecosystem-window { overflow-x: auto; scrollbar-width: none; }
-  .ecosystem-window::-webkit-scrollbar { display: none; }
-  .ecosystem-track { animation: none; }
-}
-
 /* Keep the vignette in the fixed scene, outside the moving section bounds. */
 #space::before {
   content: "";
@@ -520,7 +379,6 @@
 .atlas .copy::before {
   content: none;
 }
-#about[data-scene],
 #features .step {
   overflow: visible;
 }
