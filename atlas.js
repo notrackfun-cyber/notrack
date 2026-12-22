@@ -65,7 +65,6 @@ if (chapters.length) {
   markChapter();
 }
 
-const banner = document.querySelector(".ecosystem-banner");
 const privacy = document.querySelector("#privacy");
 if ("IntersectionObserver" in window) {
   const motionObserver = new IntersectionObserver(
@@ -75,10 +74,8 @@ if ("IntersectionObserver" in window) {
     },
     { threshold: 0.01 },
   );
-  if (banner) motionObserver.observe(banner);
   if (privacy) motionObserver.observe(privacy);
 } else {
-  banner?.classList.add("is-visible");
   privacy?.classList.add("is-visible");
 }
 

@@ -46,7 +46,7 @@ export function token(scene) {
     c.textBaseline="middle";
     c.shadowColor="#00ff99";
     c.shadowBlur=15;
-    c.fillText("NTK",0,0,520);
+    c.fillText("NT",0,0,520);
   });
   const studio = plate(256, (c) => {
     c.scale(0.5, 0.5);

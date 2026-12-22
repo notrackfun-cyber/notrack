@@ -8,7 +8,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 out="$tmp/site"
 mkdir "$out"
-git archive HEAD index.html docs.html style.css atlas.css app.js atlas.js effects.js field.js portal.js proof.js targets.js token.js tokenomics.js fingerprint-transparent.svg fingerprint.svg mark.svg vendor trailer app/index.html app/visual.js app/os.css assets/ecosystem | tar -x -C "$out"
+git archive HEAD index.html docs.html style.css atlas.css app.js atlas.js effects.js field.js portal.js proof.js targets.js token.js tokenomics.js fingerprint-transparent.svg fingerprint.svg mark.svg vendor trailer app/index.html app/visual.js app/os.css | tar -x -C "$out"
 printf '%s\n' "$domain" > "$out/CNAME"
 touch "$out/.nojekyll"
 python3 - "$out" <<'PY'

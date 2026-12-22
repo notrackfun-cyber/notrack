@@ -58,12 +58,6 @@ for (const fallback of [true, false]) {
       const dimensions = await page.evaluate(() => ({
         width: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,
-        banner: (() => {
-          const rect = document
-            .querySelector(".ecosystem-banner")
-            .getBoundingClientRect();
-          return { left: rect.left, right: rect.right };
-        })(),
         aboutDirection: getComputedStyle(document.querySelector("#about"))
           .flexDirection,
       }));
@@ -71,10 +65,6 @@ for (const fallback of [true, false]) {
         dimensions.scrollWidth,
         dimensions.width,
         `Horizontal overflow at ${width}px: ${dimensions.scrollWidth}px`,
-      );
-      assert.ok(
-        dimensions.banner.left >= -1 && dimensions.banner.right <= width + 1,
-        `About banner overflows at ${width}px`,
       );
       if (width <= 760)
         assert.equal(dimensions.aboutDirection, "column", "About section must stack on mobile");
