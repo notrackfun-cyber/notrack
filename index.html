@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <link rel="icon" href="fingerprint-transparent.svg" />
-    <title>Notrack — Darknet Gateway</title>
+    <title>Notrack — Privacy Workspace</title>
     <link rel="stylesheet" href="vendor/brand.css" />
     <link rel="stylesheet" href="style.css?v=ntk2" />
 
@@ -31,15 +31,14 @@
         </a>
       </header>
       <main>
-        <div class="tag"><i></i> DARKNET GATEWAY</div>
+        <div class="tag"><i></i> PRIVACY &amp; AI WORKSPACE</div>
         <h1 class="nt-display">NOTRACK<span>.</span></h1>
         <p>
-          A token-gated workspace.<br />One temporary session in
-          your browser.
+          Researching a more private web.<br />Built around a temporary workspace.
         </p>
         <div class="actions">
-          <button class="primary" onclick="location.href='/app/'">Launch app <span aria-hidden="true"></span></button
-          ><a href="#features">How it works <span>↓</span></a>
+          <a class="primary" href="/app/">App status <span aria-hidden="true"></span></a
+          ><a href="#features">Explore the project <span>↓</span></a>
         </div>
       </main>
     </section>
@@ -50,9 +49,9 @@
       <div class="copy">
         <div class="tag">02 / ABOUT NOTRACK</div>
         <h2 class="nt-display">A different way in<span>.</span></h2>
-        <p>What if you could reach onion sites from a regular browser? That question drives our gateway research.</p>
-        <p>Today’s prototype checks wallet ownership and opens a temporary workspace. Onion routing is still under study.</p>
-        <a class="guide" href="/docs.html#limits">Read the privacy limits ↗</a>
+        <p>Notrack explores wallet-gated workspace design and privacy research. AI integration is not implemented, and no launch timeline has been announced.</p>
+        <p>The public site is a static preview. Wallet access is offline here; Tor routing, onion browsing, end-to-end encryption, IP masking and AI browsing are not available.</p>
+        <a class="guide" href="/docs.html#privacy-security">Read Privacy &amp; Security ↗</a>
       </div>
       <aside class="ecosystem-banner" aria-label="Privacy and AI ecosystem references">
         <div class="ecosystem-heading">
@@ -118,30 +117,30 @@
     <div id="features">
       <section data-scene class="step atlas">
         <div class="copy">
-          <div class="tag">03 / MEMBER WORKSPACE</div>
+          <div class="tag">03 / WORKSPACE PREVIEW</div>
           <h2 class="nt-display">Features<span>.</span></h2>
           <div class="tiles">
           <a class="tile" href="/docs.html#wallet">
             <span class="serial">NT / 01</span><span class="trace" data-trace="1" aria-hidden="true"></span>
             <strong>Wallet sign-in</strong><small>Prove control with a single signature.</small>
           </a>
-          <a class="tile" href="/docs.html#balance">
+          <a class="tile" href="/docs.html#wallet">
             <span class="serial">NT / 02</span><span class="trace" data-trace="2" aria-hidden="true"></span>
             <strong>Balance check</strong><small>See what qualifies for access.</small>
           </a>
-          <a class="tile" href="/docs.html#overview">
+          <a class="tile" href="/docs.html#workspace">
             <span class="serial">NT / 03</span><span class="trace" data-trace="3" aria-hidden="true"></span>
             <strong>Account overview</strong><small>Inspect the price behind your check.</small>
           </a>
-          <a class="tile" href="/docs.html#tabs">
+          <a class="tile" href="/docs.html#workspace">
             <span class="serial">NT / 04</span><span class="trace" data-trace="4" aria-hidden="true"></span>
             <strong>Workspace tabs</strong><small>Keep separate navigation histories.</small>
           </a>
-          <a class="tile" href="/docs.html#bookmarks">
+          <a class="tile" href="/docs.html#workspace">
             <span class="serial">NT / 05</span><span class="trace" data-trace="5" aria-hidden="true"></span>
             <strong>Bookmarks</strong><small>Collect HTTPS links for this session.</small>
           </a>
-          <a class="tile" href="/docs.html#notes">
+          <a class="tile" href="/docs.html#workspace">
             <span class="serial">NT / 06</span><span class="trace" data-trace="6" aria-hidden="true"></span>
             <strong>Session notes</strong><small>Write in a temporary scratchpad.</small>
           </a>
@@ -152,14 +151,14 @@
         <div class="copy">
           <div class="tag">04 / HOW IT WORKS &nbsp; / &nbsp; 01 — 02</div>
           <h2 class="nt-display">Verify access<span>.</span></h2>
-          <p>Connect your wallet and sign a login message to verify you hold at least $20 in NOTRACK.</p>
+          <p>The repository includes a wallet sign-in flow. Public access stays offline until a secured API is deployed and configured.</p>
         </div>
       </section>
       <section data-scene class="step">
         <div class="copy">
           <div class="tag">04 / HOW IT WORKS &nbsp; / &nbsp; 02 — 02</div>
           <h2 class="nt-display">End the session<span>.</span></h2>
-          <p>End your session to clear temporary tabs, bookmarks and notes.</p>
+          <p>The local workspace clears in-page notes and bookmarks at session end. External browser tabs, history and site data remain with your browser.</p>
         </div>
       </section>
     </div>
@@ -173,9 +172,9 @@
         </svg>
       </div>
       <div class="copy">
-        <div class="tag">05 / PRIVACY &amp; TECHNOLOGY</div>
+        <div class="tag">05 / PRIVACY &amp; SECURITY</div>
         <h2 class="nt-display">Proof of <br>control<span>.</span></h2>
-        <p>A signature shows that a key signed a specific message. Your IP address stays visible. Notrack does not route traffic through Tor.</p>
+        <p>This browser demo signs a sample message with a temporary key. It is not wallet authentication or browsing protection. Your IP remains visible; Notrack does not route traffic through Tor.</p>
         <div class="proof">
           <div class="proof-line">Browser demo <span>ECDSA / P-256</span></div>
           <div class="proof-flow" aria-hidden="true"><b>Message</b><i></i><b>Sign</b><i></i><b>Verify</b></div>
@@ -187,7 +186,7 @@
           </div>
           <details id="receipt" hidden><summary>View signature</summary><code id="bytes"></code></details>
         </div>
-        <a href="/docs.html#limits" class="guide">Privacy limits ↗</a>
+        <a href="/docs.html#privacy-security" class="guide">Privacy &amp; security details ↗</a>
       </div>
     </section>
     <section id="tokenomics" data-scene data-contract="" data-chart="">
@@ -215,9 +214,9 @@
           <div class="tag">07 / ROADMAP &nbsp; • &nbsp; 01 / 03</div>
           <button class="nt-display" aria-expanded="false" aria-controls="note1">
             <i></i>MEMBER ACCESS<span>+</span></button
-          ><em>PROTOTYPE</em>
+          ><em>LOCAL CODE</em>
           <p id="note1" hidden>
-            Verify wallet ownership and check the USD value of NOTRACK holdings.
+            Wallet verification code is included in the local service. The public static site has no live API, so member sign-in is unavailable here.
           </p>
         </div>
       </section>
@@ -255,6 +254,14 @@
         </div>
         <div>
           <details>
+            <summary>What is available on the public site?</summary>
+            <p>
+              <strong>A static preview.</strong> The public App page reports that
+              wallet access is offline. The local wallet API in the repository
+              is not deployed on the public site.
+            </p>
+          </details>
+          <details>
             <summary>Does Notrack connect to Tor or open .onion sites?</summary>
             <p>
               <strong>Not available.</strong> The current implementation has no Tor
@@ -285,7 +292,8 @@
             <p>
               <strong>No.</strong> The current app does not proxy traffic through
               Tor or another network. Your browser connects directly to Notrack,
-              and external links open as ordinary browser visits.
+              and external links open as ordinary browser visits. This site does
+              not provide an isolated or private browsing mode.
             </p>
           </details>
           <details>
@@ -300,12 +308,13 @@
           <details>
             <summary>What data is retained or logged?</summary>
             <p>
-              <strong>In the current implementation,</strong> login challenges
-              expire after three minutes and session records expire after 15
-              minutes; both are held in server memory. The local server also
-              writes standard request logs to its process output. No production
-              retention policy is configured in this codebase, and hosting-level
-              logging must be documented by the operator before launch.
+              <strong>In the local service,</strong> login challenges expire
+              after three minutes and sessions are valid for up to 15 minutes;
+              both are held in process memory. Expired entries are reclaimed on
+              a later API request, not by a timer. The local server writes request logs,
+              including client IP and request line, to process output. This
+              repository sets no production retention schedule or hosting log
+              policy. The public static preview does not process wallet logins.
             </p>
           </details>
           <details>
@@ -320,12 +329,13 @@
           <details>
             <summary>How do wallet access and NOTRACK requirements work?</summary>
             <p>
-              <strong>When configured,</strong> the app uses MetaMask to sign a
+              <strong>In the local implementation,</strong> the app uses MetaMask to sign a
               one-time login message, then checks that the selected wallet holds
               at least $20 USD worth of NOTRACK on the configured chain. No token
               transfer or spending approval is requested. Access stays locked
               until the operator configures the token, chain, HTTPS RPC, and price
-              feed. Never share a seed phrase or private key.
+              feed. This service is not deployed on the public static site. Never
+              share a seed phrase or private key.
             </p>
           </details>
         </div>
@@ -334,7 +344,7 @@
     <section data-scene id="reveal" aria-label="Notrack fingerprint"></section>
     <footer data-scene>
       <div class="copy">
-        <div class="tag">NOTRACK &nbsp; / &nbsp; GATEWAY PROTOTYPE</div>
+        <div class="tag">NOTRACK &nbsp; / &nbsp; PUBLIC STATIC PREVIEW</div>
         <button class="launch" id="return">
           RETURN TO SURFACE <span aria-hidden="true"></span>
         </button>

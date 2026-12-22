@@ -1120,3 +1120,218 @@ nav a:first-child:before {
   #tokenomics small{font-size:10px}
   .token-actions{margin-bottom:10px}
 }
+
+/* Mobile layouts: stable safe areas, readable headings and touch-sized controls. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-block: max(16px, env(safe-area-inset-top));
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    min-height: 68px;
+    height: auto;
+    padding-top: env(safe-area-inset-top);
+  }
+  #home > header {
+    padding-top: env(safe-area-inset-top);
+  }
+  #menu {
+    min-width: 56px;
+    min-height: 44px;
+    justify-content: center;
+    border-radius: 6px;
+  }
+  #links.open {
+    left: 0;
+    right: 0;
+    width: auto;
+    top: 100%;
+    z-index: 8;
+    padding: 12px max(16px, env(safe-area-inset-right))
+      calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    box-shadow: 0 18px 28px #0009;
+  }
+  #links.open a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 6px 2px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  #links.open a:first-child:before {
+    display: none;
+  }
+  #home {
+    min-height: max(100vh, 600px);
+    min-height: max(100svh, 600px);
+    padding-left: max(6vw, env(safe-area-inset-left));
+    padding-right: max(6vw, env(safe-area-inset-right));
+  }
+  main {
+    margin-bottom: calc(6svh + 66px + env(safe-area-inset-bottom));
+  }
+  .hud {
+    bottom: env(safe-area-inset-bottom);
+    min-height: calc(60px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .primary,
+  .actions a,
+  #return,
+  .node button {
+    min-height: 44px;
+  }
+  .guide,
+  .endlinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .x-social {
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #about[data-scene] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch !important;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(118px, 15svh, 150px)
+      max(6vw, env(safe-area-inset-left))
+      calc(34px + env(safe-area-inset-bottom))
+      max(6vw, env(safe-area-inset-right)) !important;
+  }
+  #about .copy {
+    width: 100%;
+    flex: none;
+  }
+  #about h2.nt-display {
+    font-size: clamp(35px, 10.2vw, 52px);
+    line-height: 1.12;
+    margin: 18px 0;
+  }
+  .copy h2.nt-display,
+  .step h2.nt-display,
+  .node button.nt-display,
+  #faq h2.nt-display,
+  #tokenomics h2.nt-display {
+    font-size: clamp(29px, 8.2vw, 44px);
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+  #privacy h2.nt-display {
+    font-size: clamp(31px, 8.5vw, 46px);
+  }
+  #privacy[data-scene] {
+    padding-top: 36svh !important;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+  }
+  #tokenomics[data-scene] {
+    padding-top: 36svh;
+    padding-bottom: calc(34px + env(safe-area-inset-bottom));
+  }
+  #tokenomics dl div {
+    gap: 10px;
+  }
+  #tokenomics dt,
+  #tokenomics dd {
+    overflow-wrap: anywhere;
+  }
+  #tokenomics dd {
+    text-align: right;
+  }
+  .token-actions {
+    gap: 8px;
+  }
+  .token-actions button:is(.primary, .launch):not(#return) {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 9px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .proof-line,
+  .proof-flow {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .proof-actions button {
+    min-height: 44px;
+    padding-inline: 4px;
+  }
+  .node button.nt-display {
+    width: 100%;
+    min-height: 52px;
+    gap: 14px;
+    text-align: left;
+  }
+  #faq .copy {
+    width: 100%;
+  }
+  #faq summary {
+    min-height: 54px;
+    padding: 15px 42px 15px 0;
+    font-size: clamp(17px, 4.9vw, 21px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  #faq summary:before {
+    width: 28px;
+    height: 28px;
+    top: calc(50% - 14px);
+  }
+  #faq p {
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  footer .copy {
+    left: 5vw;
+    width: 90%;
+    bottom: calc(12svh + env(safe-area-inset-bottom));
+  }
+  footer .tag {
+    font-size: clamp(8px, 2.5vw, 11px);
+    letter-spacing: 0.08em;
+  }
+  .endlinks {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 600px) {
+  #home {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  main {
+    margin-bottom: 70px;
+  }
+  h1.nt-display {
+    margin-block: 3vh;
+  }
+  .actions {
+    margin-top: 16px;
+  }
+  #about[data-scene] {
+    padding-top: 92px !important;
+  }
+  #privacy[data-scene],
+  #tokenomics[data-scene] {
+    padding-top: 25svh !important;
+  }
+  .node[data-scene],
+  #features .step {
+    padding-top: 30svh !important;
+  }
+}

@@ -59,13 +59,14 @@
   width: 100%;
   overflow: hidden;
   margin-top: 18px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 .ecosystem-track {
   display: flex;
   width: max-content;
   animation: ecosystem-marquee 38s linear infinite;
-  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 .ecosystem-set {
   display: flex;
@@ -117,6 +118,18 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .ecosystem-window:hover .ecosystem-track,
   .ecosystem-window:focus-within .ecosystem-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ecosystem-track {
+    animation-play-state: paused;
+  }
+  .ecosystem-banner.is-visible .ecosystem-track {
+    animation-play-state: running;
+  }
+  #privacy:not(.is-visible) .instrument .dial,
+  #privacy:not(.is-visible) .instrument .arc {
     animation-play-state: paused;
   }
 }
@@ -374,8 +387,13 @@
 @media (max-width: 760px) {
   .manual header {
     font-size: 11px;
-    padding: 0 4vw;
+    padding: env(safe-area-inset-top) max(4vw, env(safe-area-inset-right)) 0
+      max(4vw, env(safe-area-inset-left));
     height: 62px;
+    min-height: 62px;
+  }
+  .manual header > a {
+    min-height: 44px;
   }
   .manual header img {
     width: 22px;
@@ -385,6 +403,7 @@
   }
   .manual main {
     display: block;
+    width: min(92%, 680px);
   }
   .manual nav {
     position: static;
@@ -394,6 +413,9 @@
   }
   .manual nav a {
     padding: 8px 3px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
   .manual b {
     margin-right: 5px;
@@ -405,6 +427,16 @@
   .manual section {
     padding: 32px 0;
     scroll-margin-top: 62px;
+  }
+  .manual article {
+    padding-bottom: 12svh;
+  }
+  .manual .enter {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
   }
 }
 .scene-index {
@@ -466,6 +498,7 @@
   .ecosystem-heading > p { max-width: 108px; font-size: 9px; line-height: 1.35; }
   .ecosystem-window {
     margin-top: 11px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   }
   .ecosystem-set { gap: 27px; padding: 6px 30px 8px; }

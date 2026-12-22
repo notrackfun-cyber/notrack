@@ -16,6 +16,10 @@ Set these server environment variables before starting the process. Keep RPC cre
 
 Only use a trusted direct USD feed for this exact asset. A different asset, inverse pair or indirect quote would give an incorrect access decision. Missing settings keep entry closed. The gate uses the standard MetaMask browser extension through EIP-6963 for externally owned accounts. There is no payment or spending approval. Membership is checked at sign-in and periodically. This local HTTP preview is restricted to localhost or 127.0.0.1 on port 8137. Production requires HTTPS, a fixed production origin, secure cookies and protection of every private API. Downloaded client code cannot be revoked.
 
+## Public deployment status
+
+The public static build is a presentation preview. The deployment flow replaces the App entry screen with a wallet-service-offline message and does not ship `server.py`, `access.py` or the protected workspace module. The wallet gate described above is local repository code, not a live public service. Tor routing, onion access, end-to-end encryption, IP masking and AI browsing are not implemented. No production backend or hosting-level data-retention policy is defined here.
+
 ## Scene map
 
 The scroll position is measured against the centers of the elements marked `data-scene`. The hero is position 0. About is 1, the feature grid and two tunnel steps are 2–4, privacy is 5, tokenomics is 6, the roadmap is 7–9, FAQ is 10, and the final logo and wordmark are 11–12.
