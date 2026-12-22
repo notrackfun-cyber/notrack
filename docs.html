@@ -2,8 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Notrack — Documentation</title>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#020706" />
+    <title>Notrack — Platform and Security Guide</title>
     <link rel="icon" href="fingerprint-transparent.svg" />
     <link rel="stylesheet" href="vendor/brand.css" />
     <link rel="stylesheet" href="atlas.css" />
@@ -14,132 +18,283 @@
       <a href="/" class="nt-display"
         ><img src="fingerprint-transparent.svg" width="32" alt="" />Notrack</a
       ><a href="/#features">Features</a
-      ><a class="enter" href="/app/">App preview ↗</a>
+      ><a class="enter" href="/app/">App status ↗</a>
     </header>
     <main>
       <nav aria-label="Documentation">
-        <a href="#start"><b>00</b>Getting started</a
-        ><a href="#wallet"><b>01</b>Wallet sign-in</a
-        ><a href="#balance"><b>02</b>Balance check</a
-        ><a href="#overview"><b>03</b>Account overview</a
-        ><a href="#tabs"><b>04</b>Workspace tabs</a
-        ><a href="#bookmarks"><b>05</b>Bookmarks</a
-        ><a href="#notes"><b>06</b>Session notes</a
-        ><a href="#limits"><b>07</b>Privacy limits</a>
+        <a href="#start"><b>00</b>Overview</a
+        ><a href="#architecture"><b>01</b>Platform architecture</a
+        ><a href="#connections"><b>02</b>Secure connections</a
+        ><a href="#tor"><b>03</b>Tor and onion access</a
+        ><a href="#encryption"><b>04</b>End-to-end encryption</a
+        ><a href="#ip"><b>05</b>IP protection</a
+        ><a href="#private"><b>06</b>Private browsing</a
+        ><a href="#sessions"><b>07</b>Session security</a
+        ><a href="#data"><b>08</b>Data privacy and retention</a
+        ><a href="#wallet"><b>09</b>Wallet authentication</a
+        ><a href="#ai"><b>10</b>AI integration</a
+        ><a href="#privacy-security"><b>11</b>Privacy &amp; Security</a
+        ><a href="#infrastructure"><b>12</b>Security infrastructure</a
+        ><a href="#workspace"><b>13</b>Workspace guide</a>
       </nav>
       <article>
         <section id="start">
-          <div class="serial">NOTRACK / PROTOTYPE</div>
-          <h1 class="nt-display">Docs<span>.</span></h1>
+          <div class="serial">NOTRACK / PLATFORM GUIDE</div>
+          <h1 class="nt-display">Platform guide<span>.</span></h1>
           <span class="trace" data-trace="1" aria-hidden="true"></span>
-          <h2>Getting started</h2>
+          <h2>Current status</h2>
           <p>
-            Notrack is a temporary workspace for token holders. You can read
-            every guide here without connecting a wallet.
+            Notrack explores a wallet-gated workspace and privacy-focused
+            design. The public website is a static preview. Its App
+            page reports that wallet access is offline; no member API is running
+            on the public site.
           </p>
           <p>
-            To enter a configured workspace, use MetaMask to sign in with an
-            account holding at least $20 worth of NOTRACK. You’ll have up to 15
-            minutes to work with tabs, links and notes.
+            This guide separates code present in the repository from features
+            available on the public site. Tor routing, onion browsing,
+            end-to-end encryption, IP masking and AI browsing are not available.
+            The routing work shown on the roadmap is proposed research.
           </p>
-          <a class="guide" href="#wallet">Start with wallet sign-in ↓</a>
+          <a class="guide" href="#architecture">Explore the architecture ↓</a>
         </section>
+
+        <section id="architecture">
+          <span class="serial">01 / PLATFORM</span>
+          <h2>Platform architecture</h2>
+          <p>
+            The public experience is a static HTML, CSS and JavaScript site. It
+            includes a workspace interface, visual demonstrations and the
+            documentation. Static hosting serves these files; it cannot run the
+            Python wallet service included in this repository.
+          </p>
+          <p>
+            The repository’s local service has separate configuration for
+            wallet challenges, signature checks, token-balance reads and session
+            status. The public App page is an offline screen and does not connect
+            to that service. Do not treat the interface preview as an active
+            private browser or a live membership service.
+          </p>
+        </section>
+
+        <section id="connections">
+          <span class="serial">02 / TRANSPORT</span>
+          <h2>Secure connections</h2>
+          <p>
+            Use the public website over HTTPS when the hosting provider offers
+            it. HTTPS encrypts data in transit between your browser and that
+            website. It does not hide your connection from the site operator,
+            encrypt data from the service, or protect the separate requests you
+            make to external websites.
+          </p>
+          <p>
+            The wallet API in this repository is a local preview service. It
+            accepts only HTTP requests on localhost and checks the request host
+            and origin. It is not a production API endpoint. A live service
+            would need a fixed HTTPS origin, secure cookies and deployment-level
+            protection for every private route before it could be offered.
+          </p>
+        </section>
+
+        <section id="tor">
+          <span class="serial">03 / ROUTING</span>
+          <h2>Tor and onion access</h2>
+          <p>
+            Notrack does not connect to the Tor network and does not open
+            <code>.onion</code> addresses. The current site has no Tor client,
+            relay connection or gateway route.
+          </p>
+          <p>
+            Gateway routing appears as proposed research on the roadmap. It is
+            not an operational feature, and no launch date or implementation
+            commitment is published.
+          </p>
+        </section>
+
+        <section id="encryption">
+          <span class="serial">04 / ENCRYPTION</span>
+          <h2>End-to-end encryption</h2>
+          <p>
+            End-to-end encryption is not implemented. The workspace does not
+            encrypt content so that only a user can decrypt it, and it does not
+            provide encrypted private browsing. HTTPS, where available, protects
+            transport to the website but is not end-to-end encryption.
+          </p>
+          <p>
+            The homepage’s signature demonstration creates a temporary browser
+            key and verifies a sample message with Web Crypto. It does not
+            encrypt browsing, authenticate a wallet, or provide an encryption
+            protocol for workspace data.
+          </p>
+        </section>
+
+        <section id="ip">
+          <span class="serial">05 / NETWORK IDENTITY</span>
+          <h2>IP address protection</h2>
+          <p>
+            Notrack does not mask or proxy your IP address. Your browser
+            connects directly to the public website, so the site and its hosting
+            provider can receive the connection IP. The local Python server also
+            writes standard request logs that include the client address.
+          </p>
+          <p>
+            Workspace bookmarks open HTTPS links in your regular browser. Those
+            destination sites receive ordinary browser requests and can see the
+            connection IP. Notrack does not route those requests through Tor or
+            another privacy network.
+          </p>
+        </section>
+
+        <section id="private">
+          <span class="serial">06 / BROWSING</span>
+          <h2>Private browsing</h2>
+          <p>
+            The workspace is an interface, not a browser engine. Its tabs
+            organize Overview, Notes, Bookmarks and Activity views; they do not
+            create isolated network sessions. There is no private or incognito
+            mode, and no history, cookie or cache clearing for your regular
+            browser.
+          </p>
+          <p>
+            Notes and bookmarks in the local workspace are held in page memory
+            and cleared when the page reloads or the session ends. A bookmark
+            opens in a normal browser tab, whose history and site data remain
+            under that browser’s controls.
+          </p>
+        </section>
+
+        <section id="sessions">
+          <span class="serial">07 / SESSION SECURITY</span>
+          <h2>Session security</h2>
+          <p>
+            In the local service, a sign-in challenge is single-use and expires
+            after three minutes. After signature and membership checks succeed,
+            the service creates a random session token. The session is valid for
+            up to 15 minutes, and wallet membership is checked again during the
+            session. Expired records are reclaimed on a later API request, not
+            by a background cleanup timer.
+          </p>
+          <p>
+            The local cookie is marked <code>HttpOnly</code> and
+            <code>SameSite=Strict</code>. It does not set the
+            <code>Secure</code> attribute because this service is restricted to
+            local HTTP. These controls describe the repository’s local service;
+            they do not establish the security of a live production session.
+          </p>
+        </section>
+
+        <section id="data">
+          <span class="serial">08 / DATA HANDLING</span>
+          <h2>Data privacy and retention</h2>
+          <p>
+            The local service keeps pending challenges and active session
+            records in process memory. Challenges become invalid after three
+            minutes; sessions become invalid after 15 minutes. Expired entries
+            are removed on a later API request or service restart, rather than
+            by a background timer. The service has no persistent database for
+            these records. API responses are marked no-store.
+          </p>
+          <p>
+            The default local HTTP handler writes request logs to process output,
+            including the client IP and request line. The workspace’s notes and
+            bookmarks remain in browser page memory. This repository does not
+            define a production retention schedule or hosting-level log policy.
+            Those policies must be disclosed by the service operator before a
+            backend is made available.
+          </p>
+        </section>
+
         <section id="wallet">
-          <span class="serial">01 / ACCESS</span>
-          <h2>Wallet sign-in</h2>
+          <span class="serial">09 / ACCESS</span>
+          <h2>Wallet authentication</h2>
           <p>
-            Open the app with the MetaMask extension installed. Select the
-            account you want to use and the network shown by the app. Check the
-            site address, account and chain in the login message before signing.
+            The local implementation discovers MetaMask through EIP-6963. It
+            asks the selected account to sign a one-time login message, then the
+            server recovers the signer and checks the configured chain. It does
+            not request a token transfer, transaction or spending approval.
           </p>
           <p>
-            Each login message is valid once for three minutes. If it expires,
-            start again. Signing in requires no token transfer or spending
-            approval.
-          </p>
-        </section>
-        <section id="balance">
-          <span class="serial">02 / ACCESS</span>
-          <h2>Balance check</h2>
-          <p>
-            The server reads the selected address’s NOTRACK balance and
-            multiplies it by the current USD price from the configured feed. The
-            result must be at least $20. The check repeats during the session.
-          </p>
-          <p>
-            If the network, token or price feed is missing, or the price is
-            stale, access stays locked. Check the account and network first. A
-            missing feed requires the operator to restore service.
+            When the backend is configured, access requires at least $20 USD in
+            NOTRACK. The server reads the ERC-20 balance and a configured direct
+            NOTRACK/USD price feed through the selected chain’s HTTPS RPC. A
+            missing contract, network, feed or fresh price keeps access locked.
+            The public static App page has no live wallet verification service.
           </p>
         </section>
-        <section id="overview">
-          <span class="serial">03 / ACCESS</span>
-          <h2>Account overview</h2>
+
+        <section id="ai">
+          <span class="serial">10 / AI</span>
+          <h2>AI integration</h2>
           <p>
-            Open Overview to see the account, token balance and USD value
-            recorded at verification. Compare the token contract and feed
-            address with the ones you expected.
+            No AI model, assistant or AI-powered browsing service is integrated
+            in the current implementation. Notrack does not send page content,
+            prompts or browsing activity to an AI provider through this site.
           </p>
           <p>
-            The price timestamp shows when the feed was updated. The displayed
-            value is a snapshot and can change at the next membership check.
-          </p>
-        </section>
-        <section id="tabs">
-          <span class="serial">04 / WORKSPACE</span>
-          <h2>Workspace tabs</h2>
-          <p>
-            Use the plus button to open another Overview tab. Move between
-            Overview, Notes, Bookmarks and Activity. Back and forward follow the
-            history of the selected tab.
-          </p>
-          <p>
-            Tabs share the same notes and bookmarks. Closing the last tab opens
-            a fresh Overview in the existing session.
+            The homepage’s “Privacy &amp; AI Ecosystem” banner identifies
+            independent third-party products. It does not indicate a technical
+            integration, partnership or endorsement. No AI feature or launch
+            date is announced.
           </p>
         </section>
-        <section id="bookmarks">
-          <span class="serial">05 / WORKSPACE</span>
-          <h2>Bookmarks</h2>
+
+        <section id="privacy-security">
+          <span class="serial">11 / PRIVACY &amp; SECURITY</span>
+          <h2>Privacy &amp; Security</h2>
           <p>
-            Enter a complete HTTPS address in the workspace bar and press Enter.
-            Open Bookmarks to revisit it or use Remove to delete it from the
-            list.
+            The current public site does not provide Tor routing, onion access,
+            end-to-end encryption, IP masking, anonymous sessions or AI
+            browsing. It is a static preview, and its wallet API is offline.
+            Treat external links as direct visits from your normal browser.
           </p>
           <p>
-            Links open directly in a regular browser tab. The destination
-            receives a normal browser request. Ending the workspace session does
-            not close external tabs or clear browser history.
-          </p>
-        </section>
-        <section id="notes">
-          <span class="serial">06 / WORKSPACE</span>
-          <h2>Session notes</h2>
-          <p>
-            Choose Notes and start typing. Switch to another workspace tab and
-            return to Notes to pick up where you left off. Copy anything you
-            want to keep before leaving.
+            Wallet eligibility is checked server-side against a configured
+            token balance and price feed. This is not a zero-knowledge proof.
+            The public site does not currently run that service.
           </p>
           <p>
-            Notes and bookmarks live in page memory. Reloading the page or
-            ending the session clears them. A session lasts up to 15 minutes and
-            can end earlier if verification fails.
+            The local wallet service is a separate code path, not an active
+            public security boundary. Its memory expiry and HTTP headers do not
+            create a production privacy guarantee. Review each capability and
+            its deployment status above before relying on it.
           </p>
         </section>
-        <section id="limits">
-          <div class="serial">07 / PRIVACY</div>
-          <h2>Privacy limits</h2>
+
+        <section id="infrastructure">
+          <span class="serial">12 / OPERATIONS</span>
+          <h2>Security infrastructure</h2>
           <p>
-            The server receives your public wallet address and signature. It
-            queries a blockchain provider for your balance. Never enter a seed
-            phrase or private key.
+            The Python server in this repository is a local development
+            service. It rejects non-local API hosts and mismatched origins,
+            serves API responses with <code>Cache-Control: no-store</code>, and
+            adds <code>X-Content-Type-Options: nosniff</code> and
+            <code>X-Frame-Options: DENY</code> to its responses.
           </p>
           <p>
-            This prototype does not route traffic through Tor, hide your IP
-            address or provide onion access. Treat every external link as an
-            ordinary visit from your browser.
+            These local controls are not evidence of a hardened production
+            backend. The public static site does not deploy the Python service.
+            No independent security audit, penetration-test report, production
+            monitoring plan or incident-response policy is published in this
+            repository.
           </p>
-          <a class="guide" href="#start">Back to top ↑</a>
+        </section>
+
+        <section id="workspace">
+          <span class="serial">13 / WORKSPACE GUIDE</span>
+          <h2>Using the workspace preview</h2>
+          <p>
+            In the local workspace implementation, the plus button creates a
+            tab. Each tab has Overview, Notes, Bookmarks and Activity views.
+            Tabs share the same in-memory notes and bookmark list. Back and
+            forward move through the selected tab’s view history.
+          </p>
+          <p>
+            Enter a complete HTTPS URL in the address field to save a bookmark.
+            Choosing it opens the address in a normal browser tab. End the
+            session or reload the page to clear in-memory workspace notes and
+            bookmarks. External browser tabs, history and site data are not
+            cleared.
+          </p>
+          <a class="guide" href="#start">Back to overview ↑</a>
         </section>
       </article>
     </main>

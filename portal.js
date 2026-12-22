@@ -21,7 +21,9 @@ const software =
       gl.getExtension("WEBGL_debug_renderer_info").UNMASKED_RENDERER_WEBGL,
     ),
   );
-const maxAuto = () => (w <= 760 || (software && w * h > 1600000) ? 2 : 3);
+const touchDevice = matchMedia("(pointer:coarse)").matches;
+const maxAuto = () =>
+  w <= 760 ? 1 : touchDevice || (software && w * h > 1600000) ? 2 : 3;
 let auto = maxAuto(),
   quality = 0,
   frames = 0,
@@ -35,7 +37,6 @@ function aim(e) {
 }
 addEventListener("pointermove", aim);
 addEventListener("pointerdown", aim);
-addEventListener("touchmove", (e) => aim(e.touches[0]), { passive: true });
 addEventListener("resize", () => {
   refresh = true;
   auto = maxAuto();
@@ -64,7 +65,7 @@ function init() {
     ),
   );
   const geometry = new T.BufferGeometry(),
-    count = 144000;
+    count = w <= 760 || touchDevice ? 46000 : 144000;
   const seeds = Float32Array.from({ length: count * 3 }, () => Math.random());
   geometry.setAttribute("position", new T.BufferAttribute(seeds, 3));
   for (const [name, attr] of Object.entries(targets(logo, count)))

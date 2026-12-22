@@ -55,6 +55,8 @@ svg {
 #cinema {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   isolation: isolate;
   background: #000;
   overflow: hidden;
@@ -406,22 +408,62 @@ input[type="range"]::-moz-range-thumb {
 }
 @media (max-width: 600px) {
   .row {
-    gap: 1px;
+    gap: 2px;
+    justify-content: space-between;
   }
   .row button {
-    width: 39px;
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
   }
   #volume {
-    max-width: 14vw;
+    width: clamp(32px, 11vw, 56px);
+    max-width: clamp(32px, 11vw, 56px);
   }
   #clock {
-    font-size: 10px;
+    font-size: clamp(9px, 2.7vw, 11px);
+    letter-spacing: 0;
   }
   .exit {
     font-size: 12px;
   }
   .topbar {
-    inset: 6% 4vw auto;
+    inset: max(6%, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right))
+      auto max(4vw, env(safe-area-inset-left));
+  }
+  .topbar button {
+    min-height: 44px;
+    padding-inline: 11px;
+  }
+  #controls {
+    padding-left: max(3vw, env(safe-area-inset-left));
+    padding-right: max(3vw, env(safe-area-inset-right));
+  }
+  #play,
+  #again,
+  .exit {
+    min-height: 44px;
+  }
+}
+@media (max-width: 400px) {
+  .row {
+    display: grid;
+    grid-template-columns: 44px 44px minmax(66px, 1fr) 44px minmax(30px, 9vw) 44px;
+    gap: 1px;
+  }
+  .row button {
+    width: 44px;
+    min-width: 44px;
+  }
+  #clock {
+    margin-right: 0;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  #volume {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
   }
 }
 @media (max-height: 550px) {

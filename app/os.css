@@ -164,6 +164,7 @@ footer {
   box-shadow: 0 0 10px var(--g);
 }
 #boot {
+  min-height: 100vh;
   min-height: 100dvh;
   display: grid;
   grid-template-rows: 80px 1fr 56px;
@@ -279,6 +280,7 @@ progress::-webkit-progress-value {
   font-size: 22px;
 }
 #os {
+  height: 100vh;
   height: 100dvh;
   display: grid;
   grid-template-rows: 56px 52px minmax(0, 1fr) 46px;
@@ -593,7 +595,8 @@ dialog::backdrop {
 }
 @media (max-width: 760px) {
   #boot {
-    grid-template-rows: 66px 1fr 66px;
+    grid-template-rows: calc(66px + env(safe-area-inset-top)) 1fr
+      calc(66px + env(safe-area-inset-bottom));
   }
   .logo {
     font-size: 12px;
@@ -608,13 +611,15 @@ dialog::backdrop {
     justify-content: center;
   }
   #boot h1 {
-    font-size: 5.1vw;
+    font-size: clamp(24px, 6.5vw, 34px);
+    overflow-wrap: anywhere;
   }
   #info {
     font-size: 14px;
   }
   #os {
-    grid-template-rows: 52px 50px minmax(0, 1fr) 46px;
+    grid-template-rows: calc(52px + env(safe-area-inset-top)) 50px minmax(0, 1fr)
+      calc(46px + env(safe-area-inset-bottom));
   }
   #os .logo {
     width: 23px;
@@ -643,12 +648,13 @@ dialog::backdrop {
   }
   #os #bar button,
   #os header > button {
-    padding: 5px;
-    min-width: 30px;
+    padding: 4px;
+    min-width: 40px;
+    min-height: 40px;
   }
   #bar input {
     padding: 8px;
-    font-size: 12px;
+    font-size: 16px;
   }
   #view {
     padding: 22px 16px;
@@ -671,6 +677,43 @@ dialog::backdrop {
   .badge {
     padding: 6px;
     font-size: 9px;
+  }
+  #os header,
+  #bar,
+  #os footer {
+    padding-left: max(6px, env(safe-area-inset-left));
+    padding-right: max(6px, env(safe-area-inset-right));
+  }
+  #os header {
+    padding-top: env(safe-area-inset-top);
+  }
+  #os footer {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #os.menu nav {
+    width: min(280px, 86vw);
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  #os nav button {
+    min-height: 44px;
+  }
+  #os footer button {
+    min-height: 40px;
+  }
+  #disconnect,
+  dialog .row button {
+    min-height: 44px;
+  }
+  textarea {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  dialog {
+    max-height: calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: auto;
+    padding: 22px;
   }
 }
 .still *,

@@ -17,9 +17,17 @@ let w,
 const tau = Math.PI * 2;
 function setup() {
   if (!canvas.clientWidth || !canvas.clientHeight) return;
-  w = canvas.clientWidth;
-  h = canvas.clientHeight;
-  d = Math.min(devicePixelRatio, 1.5, Math.sqrt(1700000 / (w * h)));
+  const nextW = canvas.clientWidth,
+    nextH = canvas.clientHeight,
+    nextD = Math.min(
+      devicePixelRatio,
+      1.5,
+      Math.sqrt(1700000 / (nextW * nextH)),
+    );
+  if (nextW === w && nextH === h && nextD === d) return;
+  w = nextW;
+  h = nextH;
+  d = nextD;
   canvas.width = w * d;
   canvas.height = h * d;
   ctx.scale(d, d);
@@ -39,14 +47,14 @@ function setup() {
   c.fillStyle = glow;
   c.fillRect(-3 * r, -3 * r, 6 * r, 6 * r);
   c.globalCompositeOperation = "lighter";
-  for (let i = 0; i < 560; i++) {
+  for (let i = 0, count = mobile ? 300 : 560; i < count; i++) {
     let a = rand() * tau,
       phase = rand() * tau,
       b = rand(),
       curl = 0.85 + rand() * 0.65;
     c.beginPath();
-    for (let j = 0; j < 320; j++) {
-      let u = j / 320,
+    for (let j = 0, steps = mobile ? 220 : 320; j < steps; j++) {
+      let u = j / steps,
         q = 0.44 + u * u * 2.45;
       let angle = a + curl * Math.log(q) + 0.12 * Math.sin(phase + u * 5);
       let radius =
@@ -72,12 +80,12 @@ function setup() {
     c.stroke();
   }
   // Fine luminous strands follow the inner edge of the rotating field.
-  for (let k = 0; k < 155; k++) {
+  for (let k = 0, strands = mobile ? 82 : 155; k < strands; k++) {
     let offset = rand(),
       base = rand() * tau;
     c.beginPath();
-    for (let j = 0; j < 320; j++) {
-      let f = j / 319,
+    for (let j = 0, steps = mobile ? 220 : 320; j < steps; j++) {
+      let f = j / (steps - 1),
         a = base + f * 3.7;
       let rad =
         r *
@@ -100,12 +108,12 @@ function draw() {
   ctx.fillRect(0, 0, w, h);
   ctx.globalAlpha = 1 - smooth(1, 2, journey.p);
   ctx.font = "11px monospace";
-  for (let i = 1; i < 95; i++) {
+  for (let i = 1, streams = w <= 760 ? 46 : 95; i < streams; i++) {
     let X = ((i * 721.537) % 1) * w,
       Y =
         ((((i * 317.317) % 1) * (h + 340) + t * (15 + (i % 40))) % (h + 340)) -
         150;
-    for (let j = 0; j < 16; j++) {
+    for (let j = 0, tails = w <= 760 ? 10 : 16; j < tails; j++) {
       ctx.fillStyle =
         "rgba(53,255,140," + ((16 - j) * 0.009 * (i % 7)) / 6 + ")";
       ctx.fillText(
@@ -132,7 +140,7 @@ function draw() {
   ctx.arc(0, 0, r * 0.5, 0, tau);
   ctx.fill();
   ctx.drawImage(layer, -3 * r, -3 * r, 6 * r, 6 * r);
-  for (let i = 1; i < 650; i++) {
+  for (let i = 1, particles = w <= 760 ? 340 : 650; i < particles; i++) {
     let a = i * 13.22,
       q = (i * 0.12347 + t * 0.032) % 1;
     ctx.fillStyle = "rgba(104,255,178," + Math.sin(q * Math.PI) * 0.8 + ")";
@@ -272,28 +280,44 @@ for (const btn of document.querySelectorAll(".node button"))
 for (const item of document.querySelectorAll("#faq details")) {
   const summary = item.querySelector("summary");
   summary.onclick = (e) => {
-    if (paused) return;
     e.preventDefault();
     if (item.dataset.animating) return;
-    item.dataset.animating = 1;
-    const before = item.offsetHeight,
-      opening = !item.open;
-    item.open = true;
-    item.style.overflow = "hidden";
-    item.animate(
-      [
-        { height: before + "px" },
-        {
-          height:
-            (opening ? item.offsetHeight : summary.offsetHeight + 1) + "px",
-        },
-      ],
-      { duration: 300, easing: "ease-in-out" },
-    ).onfinish = () => {
-      item.open = opening;
-      delete item.dataset.animating;
-      item.style.overflow = "";
-    };
+    const opening = !item.open;
+    if (opening)
+      for (const other of document.querySelectorAll("#faq details[open]"))
+        if (other !== item) setFaqOpen(other, false);
+    setFaqOpen(item, opening);
+  };
+}
+function setFaqOpen(item, opening) {
+  if (paused || typeof item.animate !== "function") {
+    item.open = opening;
+    return;
+  }
+  if (item.dataset.animating) {
+    for (const animation of item.getAnimations()) animation.cancel();
+    delete item.dataset.animating;
+    item.style.overflow = "";
+  }
+  item.dataset.animating = 1;
+  const before = item.offsetHeight,
+    summary = item.querySelector("summary");
+  item.open = true;
+  item.style.overflow = "hidden";
+  const animation = item.animate(
+    [
+      { height: before + "px" },
+      {
+        height:
+          (opening ? item.scrollHeight : summary.offsetHeight + 1) + "px",
+      },
+    ],
+    { duration: 300, easing: "ease-in-out" },
+  );
+  animation.onfinish = () => {
+    item.open = opening;
+    delete item.dataset.animating;
+    item.style.overflow = "";
   };
 }
 $("#return").onclick = () => {
