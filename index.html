@@ -54,6 +54,66 @@
         <p>Today’s prototype checks wallet ownership and opens a temporary workspace. Onion routing is still under study.</p>
         <a class="guide" href="/docs.html#limits">Read the privacy limits ↗</a>
       </div>
+      <aside class="ecosystem-banner" aria-label="Privacy and AI ecosystem references">
+        <div class="ecosystem-heading">
+          <div>
+            <div class="tag">INDEPENDENT REFERENCES &nbsp; / &nbsp; 01—07</div>
+            <h3 class="nt-display">Privacy &amp; AI Ecosystem<span>.</span></h3>
+          </div>
+          <p>Independent products and projects</p>
+        </div>
+        <div class="ecosystem-window">
+          <div class="ecosystem-track">
+            <div class="ecosystem-set">
+              <a class="ecosystem-logo" style="--brand:#7d4698" href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer">
+                <img src="https://styleguide.torproject.org/static/images/tor-browser/stable/stable.svg" alt="" /><span>Tor Browser</span>
+              </a>
+              <a class="ecosystem-logo" style="--brand:#10a37f" href="https://openai.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/openai" alt="" /><span>OpenAI</span>
+              </a>
+              <a class="ecosystem-logo" style="--brand:#fb542b" href="https://brave.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/brave" alt="" /><span>Brave</span>
+              </a>
+              <a class="ecosystem-logo" style="--brand:#6d4aff" href="https://proton.me/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/proton" alt="" /><span>Proton</span>
+              </a>
+              <a class="ecosystem-logo" style="--brand:#3a76f0" href="https://signal.org/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/signal" alt="" /><span>Signal</span>
+              </a>
+              <a class="ecosystem-logo" style="--brand:#de5833" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/duckduckgo" alt="" /><span>DuckDuckGo</span>
+              </a>
+              <a class="ecosystem-logo" style="--brand:#00d084" href="https://www.mozilla.org/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/mozilla" alt="" /><span>Mozilla</span>
+              </a>
+            </div>
+            <div class="ecosystem-set" aria-hidden="true">
+              <a class="ecosystem-logo" tabindex="-1" style="--brand:#7d4698" href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer">
+                <img src="https://styleguide.torproject.org/static/images/tor-browser/stable/stable.svg" alt="" /><span>Tor Browser</span>
+              </a>
+              <a class="ecosystem-logo" tabindex="-1" style="--brand:#10a37f" href="https://openai.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/openai" alt="" /><span>OpenAI</span>
+              </a>
+              <a class="ecosystem-logo" tabindex="-1" style="--brand:#fb542b" href="https://brave.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/brave" alt="" /><span>Brave</span>
+              </a>
+              <a class="ecosystem-logo" tabindex="-1" style="--brand:#6d4aff" href="https://proton.me/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/proton" alt="" /><span>Proton</span>
+              </a>
+              <a class="ecosystem-logo" tabindex="-1" style="--brand:#3a76f0" href="https://signal.org/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/signal" alt="" /><span>Signal</span>
+              </a>
+              <a class="ecosystem-logo" tabindex="-1" style="--brand:#de5833" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/duckduckgo" alt="" /><span>DuckDuckGo</span>
+              </a>
+              <a class="ecosystem-logo" tabindex="-1" style="--brand:#00d084" href="https://www.mozilla.org/" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/mozilla" alt="" /><span>Mozilla</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <p class="ecosystem-disclaimer">Logos identify independent third-party products. No affiliation, sponsorship or endorsement is implied.</p>
+      </aside>
     </section>
     <div id="features">
       <section data-scene class="step atlas">
@@ -190,33 +250,82 @@
       <div class="copy">
         <div>
           <div class="tag">08 / FAQ</div>
-          <h2 class="nt-display">Questions<span>.</span></h2>
+          <h2 class="nt-display">Launch questions<span>.</span></h2>
           <a class="guide" href="/docs.html">Open docs ↗</a>
         </div>
         <div>
           <details>
-            <summary>Can I browse onion sites now?</summary>
+            <summary>Does Notrack connect to Tor or open .onion sites?</summary>
             <p>
-              No. The workspace does not connect to an onion network.
+              <strong>Not available.</strong> The current implementation has no Tor
+              connection and cannot open .onion sites. Gateway routing is listed
+              as proposed research; no launch date is published.
             </p>
           </details>
           <details>
-            <summary>Is my session anonymous?</summary>
+            <summary>Is browsing end-to-end encrypted?</summary>
             <p>
-              No. The workspace does not anonymize traffic. Your
-              browser makes a normal connection to this site.
+              <strong>No.</strong> Notrack does not provide end-to-end encryption
+              for browsing. A secure HTTPS connection can protect traffic between
+              your browser and the website, but it does not encrypt content from
+              the service or turn external links into private sessions.
             </p>
           </details>
           <details>
-            <summary>Do I need a wallet?</summary>
+            <summary>Are sessions private or anonymous?</summary>
             <p>
-              Yes. Connect a wallet holding at least $20 worth of NOTRACK and sign a login message.
+              <strong>No anonymity is provided.</strong> Wallet sign-in associates
+              a session with your public wallet address. The server handles the
+              address and signature during verification, and a normal website
+              connection exposes your IP address to the service.
             </p>
           </details>
           <details>
-            <summary>What does verification share?</summary>
+            <summary>Does Notrack hide my IP address?</summary>
             <p>
-              The server receives your public address and signature. It checks your balance through a blockchain provider. Never share a seed phrase or private key.
+              <strong>No.</strong> The current app does not proxy traffic through
+              Tor or another network. Your browser connects directly to Notrack,
+              and external links open as ordinary browser visits.
+            </p>
+          </details>
+          <details>
+            <summary>Does Notrack use zero-knowledge proofs?</summary>
+            <p>
+              <strong>No.</strong> Wallet eligibility is checked by the server
+              against a configured blockchain RPC and price feed. This is not a
+              zero-knowledge architecture: the server receives the wallet address
+              and login signature.
+            </p>
+          </details>
+          <details>
+            <summary>What data is retained or logged?</summary>
+            <p>
+              <strong>In the current implementation,</strong> login challenges
+              expire after three minutes and session records expire after 15
+              minutes; both are held in server memory. The local server also
+              writes standard request logs to its process output. No production
+              retention policy is configured in this codebase, and hosting-level
+              logging must be documented by the operator before launch.
+            </p>
+          </details>
+          <details>
+            <summary>Does Notrack include AI-powered browsing?</summary>
+            <p>
+              <strong>Not today.</strong> There is no AI browsing, summarization,
+              or assistant integration in the current app. The workspace supports
+              local tabs, notes, and bookmarks; saved HTTPS links open directly
+              in your regular browser. No AI launch date is announced.
+            </p>
+          </details>
+          <details>
+            <summary>How do wallet access and NOTRACK requirements work?</summary>
+            <p>
+              <strong>When configured,</strong> the app uses MetaMask to sign a
+              one-time login message, then checks that the selected wallet holds
+              at least $20 USD worth of NOTRACK on the configured chain. No token
+              transfer or spending approval is requested. Access stays locked
+              until the operator configures the token, chain, HTTPS RPC, and price
+              feed. Never share a seed phrase or private key.
             </p>
           </details>
         </div>
