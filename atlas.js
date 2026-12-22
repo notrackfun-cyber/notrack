@@ -93,7 +93,6 @@ if (document.querySelector("#features")) {
     "Privacy",
     "Tokenomics",
     "Roadmap",
-    "FAQ",
   ];
   const markers = stops.map((name) => {
     const button = document.createElement("button");
@@ -105,7 +104,7 @@ if (document.querySelector("#features")) {
   });
   document.body.append(rail);
   function showSection() {
-    const current = [0, 1, 2, 2, 2, 3, 4, 5, 5, 5, 6][Math.round(journey.p)];
+    const current = [0, 1, 2, 2, 2, 3, 4, 5, 5, 5][Math.round(journey.p)];
     rail.hidden = current == null || current === 0;
     markers.forEach((button, i) => {
       if (current === i) button.setAttribute("aria-current", "location");

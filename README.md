@@ -22,7 +22,7 @@ The public static build is a presentation preview. The deployment flow replaces 
 
 ## Scene map
 
-The scroll position is measured against the centers of the elements marked `data-scene`. The hero is position 0. About is 1, the feature grid and two tunnel steps are 2–4, privacy is 5, tokenomics is 6, the roadmap is 7–9, FAQ is 10, and the final logo and wordmark are 11–12.
+The scroll position is measured against the centers of the elements marked `data-scene`. The hero is position 0. About is 1, the feature grid and two tunnel steps are 2–4, privacy is 5, tokenomics is 6, the roadmap is 7–9, and the final logo and wordmark are 10–11.
 
 - `app.js` coordinates native scrolling, DOM controls and the original portal light strands.
 - `portal.js` owns the WebGL renderer, camera, environment, animation loop and quality profiles.

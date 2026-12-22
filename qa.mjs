@@ -38,34 +38,7 @@ for (const fallback of [true, false]) {
       assert.equal(await btn.getAttribute("aria-expanded"), "true");
       await btn.click();
     }
-    await go(10);
-    for (const q of await page.locator("#faq summary").all()) {
-      await q.click();
-      await page.waitForFunction(
-        () => !document.querySelector("[data-animating]"),
-      );
-      assert.equal(await page.locator("#faq details[open]").count(), 1);
-      await q.click();
-      await page.waitForFunction(
-        () => !document.querySelector("[data-animating]"),
-      );
-      assert.equal(await page.locator("#faq details[open]").count(), 0);
-    }
-    const firstFaq = page.locator("#faq details").first();
-    const secondFaq = page.locator("#faq details").nth(1);
-    await firstFaq.locator("summary").click();
-    await page.waitForFunction(
-      () => !document.querySelector("#faq [data-animating]"),
-    );
-    await secondFaq.locator("summary").click();
-    await page.waitForFunction(
-      () => !document.querySelector("#faq [data-animating]"),
-    );
-    assert.equal(await firstFaq.evaluate((item) => item.open), false);
-    assert.equal(await secondFaq.evaluate((item) => item.open), true);
-    await secondFaq.locator("summary").click();
-    console.log("FAQ and roadmap passed");
-    await go(12);
+    await go(11);
     await page.click("#return");
     await page.waitForFunction(() => scrollY === 0 && !journey.loop);
     for (const [width, height] of [
@@ -107,7 +80,7 @@ for (const fallback of [true, false]) {
         assert.equal(dimensions.aboutDirection, "column", "About section must stack on mobile");
       for (const link of await page.locator('a[href^="#"]').all()) {
         const fromFooter = await link.evaluate((el) => !!el.closest("footer"));
-        await go(fromFooter ? 12 : 0);
+        await go(fromFooter ? 11 : 0);
         if (width <= 760 && (await link.evaluate((el) => !!el.closest("nav"))))
           await page.click("#menu");
         if (!(await link.isVisible())) continue;
@@ -136,10 +109,6 @@ for (const fallback of [true, false]) {
       await phone.goto("http://127.0.0.1:8137/");
       await phone.waitForSelector("#world[data-level]");
       await phone.tap("#menu");
-      await phone.tap('#links a[href="#faq"]');
-      await phone.waitForFunction(() => Math.abs(journey.p - 10) < 0.015);
-      await phone.locator("#faq summary").first().tap();
-      await phone.waitForSelector("details[open]");
       await phone.evaluate(() =>
         scrollTo({ top: centers[5], behavior: "instant" }),
       );

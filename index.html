@@ -24,7 +24,7 @@
         </button>
         <nav id="links">
           <a href="#home">Home</a><a href="#about">About</a
-          ><a href="#features">Features</a><a href="#tokenomics">Tokenomics</a><a class="film-link" href="/trailer/"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 1L10 6 1 11Z"/></svg>TRAILER</a><a href="#faq">FAQ</a><a href="/docs.html">Docs</a>
+          ><a href="#features">Features</a><a href="#tokenomics">Tokenomics</a><a class="film-link" href="/trailer/"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 1L10 6 1 11Z"/></svg>TRAILER</a><a href="/docs.html">Docs</a>
         </nav>
         <a class="x-social" href="https://x.com/Notracktech" target="_blank" rel="noopener noreferrer" aria-label="Follow Notrack on X">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.1 8.2L23 22h-6.4l-5-7.2L5.3 22H2.1l8-9.2L2.3 2h6.6l4.6 6.6zM17.7 20h1.8L7.9 3.9H6z" fill-rule="evenodd"/></svg>
@@ -245,102 +245,6 @@
         </div>
       </section>
     </div>
-    <section id="faq" data-scene>
-      <div class="copy">
-        <div>
-          <div class="tag">08 / FAQ</div>
-          <h2 class="nt-display">Launch questions<span>.</span></h2>
-          <a class="guide" href="/docs.html">Open docs ↗</a>
-        </div>
-        <div>
-          <details>
-            <summary>What is available on the public site?</summary>
-            <p>
-              <strong>A static preview.</strong> The public App page reports that
-              wallet access is offline. The local wallet API in the repository
-              is not deployed on the public site.
-            </p>
-          </details>
-          <details>
-            <summary>Does Notrack connect to Tor or open .onion sites?</summary>
-            <p>
-              <strong>Not available.</strong> The current implementation has no Tor
-              connection and cannot open .onion sites. Gateway routing is listed
-              as proposed research; no launch date is published.
-            </p>
-          </details>
-          <details>
-            <summary>Is browsing end-to-end encrypted?</summary>
-            <p>
-              <strong>No.</strong> Notrack does not provide end-to-end encryption
-              for browsing. A secure HTTPS connection can protect traffic between
-              your browser and the website, but it does not encrypt content from
-              the service or turn external links into private sessions.
-            </p>
-          </details>
-          <details>
-            <summary>Are sessions private or anonymous?</summary>
-            <p>
-              <strong>No anonymity is provided.</strong> Wallet sign-in associates
-              a session with your public wallet address. The server handles the
-              address and signature during verification, and a normal website
-              connection exposes your IP address to the service.
-            </p>
-          </details>
-          <details>
-            <summary>Does Notrack hide my IP address?</summary>
-            <p>
-              <strong>No.</strong> The current app does not proxy traffic through
-              Tor or another network. Your browser connects directly to Notrack,
-              and external links open as ordinary browser visits. This site does
-              not provide an isolated or private browsing mode.
-            </p>
-          </details>
-          <details>
-            <summary>Does Notrack use zero-knowledge proofs?</summary>
-            <p>
-              <strong>No.</strong> Wallet eligibility is checked by the server
-              against a configured blockchain RPC and price feed. This is not a
-              zero-knowledge architecture: the server receives the wallet address
-              and login signature.
-            </p>
-          </details>
-          <details>
-            <summary>What data is retained or logged?</summary>
-            <p>
-              <strong>In the local service,</strong> login challenges expire
-              after three minutes and sessions are valid for up to 15 minutes;
-              both are held in process memory. Expired entries are reclaimed on
-              a later API request, not by a timer. The local server writes request logs,
-              including client IP and request line, to process output. This
-              repository sets no production retention schedule or hosting log
-              policy. The public static preview does not process wallet logins.
-            </p>
-          </details>
-          <details>
-            <summary>Does Notrack include AI-powered browsing?</summary>
-            <p>
-              <strong>Not today.</strong> There is no AI browsing, summarization,
-              or assistant integration in the current app. The workspace supports
-              local tabs, notes, and bookmarks; saved HTTPS links open directly
-              in your regular browser. No AI launch date is announced.
-            </p>
-          </details>
-          <details>
-            <summary>How do wallet access and NOTRACK requirements work?</summary>
-            <p>
-              <strong>In the local implementation,</strong> the app uses MetaMask to sign a
-              one-time login message, then checks that the selected wallet holds
-              at least $20 USD worth of NOTRACK on the configured chain. No token
-              transfer or spending approval is requested. Access stays locked
-              until the operator configures the token, chain, HTTPS RPC, and price
-              feed. This service is not deployed on the public static site. Never
-              share a seed phrase or private key.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
     <section data-scene id="reveal" aria-label="Notrack fingerprint"></section>
     <footer data-scene>
       <div class="copy">
@@ -350,7 +254,7 @@
         </button>
         <div class="endlinks">
           <a href="#about">About</a><a href="/app/">App</a
-          ><a href="#faq">FAQ</a><a href="/docs.html">Docs</a>
+          ><a href="/docs.html">Docs</a>
         </div>
       </div>
     </footer>
